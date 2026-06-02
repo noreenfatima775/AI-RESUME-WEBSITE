@@ -20,18 +20,18 @@ app.use(express.urlencoded({ extended: true }));
 app.use('/api', aiRoutes);
 
 // ─── Health Check ─────────────────────────────────────────────────────────────
-app.get('/api/health', (req, res) => {
+app.get('/api', (req, res) => {
   res.json({
     success: true,
-    api: 'working'
+    message: 'ResumeAI API is running',
+    endpoints: [
+      'POST /api/improve',
+      'POST /api/ats',
+      'POST /api/keywords'
+    ]
   });
 });
-app.get('/api/test', (req, res) => {
-  res.json({
-    success: true,
-    groqKeyExists: !!process.env.GROQ_API_KEY
-  });
-});
+
 
 // ─── Error Handler ────────────────────────────────────────────────────────────
 app.use((err, req, res, next) => {
