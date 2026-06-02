@@ -31,6 +31,12 @@ app.get('/api', (req, res) => {
     ]
   });
 });
+app.get('/api/health', (req, res) => {
+  res.json({
+    status: 'ok',
+    service: 'ResumeAI Backend'
+  });
+});
 
 
 // ─── Error Handler ────────────────────────────────────────────────────────────
