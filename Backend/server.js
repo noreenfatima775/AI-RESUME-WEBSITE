@@ -25,16 +25,10 @@ app.use(express.urlencoded({ extended: true }));
 app.use('/api', aiRoutes);
 
 // ─── Health Check ─────────────────────────────────────────────────────────────
-app.get('/', (req, res) => {
+app.get('/api/health', (req, res) => {
   res.json({
-    status: 'running',
-    message: 'AI Resume Builder API is live',
-    version: '1.0.0',
-    endpoints: {
-      improve: 'POST /api/improve',
-      ats: 'POST /api/ats',
-      keywords: 'POST /api/keywords'
-    }
+    success: true,
+    api: 'working'
   });
 });
 
