@@ -31,6 +31,12 @@ app.get('/api/health', (req, res) => {
     api: 'working'
   });
 });
+app.get('/api/test', (req, res) => {
+  res.json({
+    success: true,
+    groqKeyExists: !!process.env.GROQ_API_KEY
+  });
+});
 
 // ─── Error Handler ────────────────────────────────────────────────────────────
 app.use((err, req, res, next) => {
