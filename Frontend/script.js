@@ -9,7 +9,7 @@
 /* ═══════════════════════════════════════════════════════════
    CONFIG
 ═══════════════════════════════════════════════════════════ */
-const API_BASE = 'https://resumeai-eta-seven.vercel.app/';
+const API_BASE = 'https://resumeai-eta-seven.vercel.app/api';
 
 /* ═══════════════════════════════════════════════════════════
    STATE
