@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResumeAI — Professional Resume Builder</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     TOP NAVBAR
+═══════════════════════════════════════════════════════════ -->
+<nav class="topnav">
+  <div class="topnav-brand">
+    <span class="brand-icon">◈</span>
+    <span class="brand-name">Resume<strong>AI</strong></span>
+  </div>
+  <div class="topnav-actions">
+    <div class="completion-wrap">
+      <span class="completion-label">Completion</span>
+      <div class="completion-bar-outer">
+        <div class="completion-bar-inner" id="completionBar"></div>
+      </div>
+      <span class="completion-pct" id="completionPct">0%</span>
+    </div>
+    <button class="btn btn-ghost" id="btnSave" title="Save Resume"><i class="fa fa-save"></i> Save</button>
+    <button class="btn btn-ghost" id="btnLoad" title="Load Resume"><i class="fa fa-folder-open"></i> Load</button>
+    <button class="btn btn-ghost" id="btnClear" title="Clear Resume"><i class="fa fa-trash"></i> Clear</button>
+    <button class="btn btn-primary" id="btnDownloadPDF"><i class="fa fa-download"></i> PDF</button>
+    <button class="btn btn-ghost icon-only" id="btnDarkMode" title="Toggle Dark Mode"><i class="fa fa-moon"></i></button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MAIN LAYOUT
+═══════════════════════════════════════════════════════════ -->
+<div class="app-layout">
+
+  <!-- ── LEFT SIDEBAR ─────────────────────────────────────── -->
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <button class="snav-item active" data-section="personal"><i class="fa fa-user"></i><span>Personal</span></button>
+      <button class="snav-item" data-section="education"><i class="fa fa-graduation-cap"></i><span>Education</span></button>
+      <button class="snav-item" data-section="experience"><i class="fa fa-briefcase"></i><span>Experience</span></button>
+      <button class="snav-item" data-section="projects"><i class="fa fa-code"></i><span>Projects</span></button>
+      <button class="snav-item" data-section="skills"><i class="fa fa-star"></i><span>Skills</span></button>
+      <button class="snav-item" data-section="certifications"><i class="fa fa-certificate"></i><span>Certs</span></button>
+      <button class="snav-item" data-section="languages"><i class="fa fa-language"></i><span>Languages</span></button>
+      <button class="snav-item" data-section="ats"><i class="fa fa-chart-bar"></i><span>ATS</span></button>
+      <button class="snav-item" data-section="keywords"><i class="fa fa-search"></i><span>Keywords</span></button>
+      <button class="snav-item" data-section="templates"><i class="fa fa-palette"></i><span>Templates</span></button>
+    </nav>
+  </aside>
+
+  <!-- ── CENTER FORM ──────────────────────────────────────── -->
+  <main class="form-panel" id="formPanel">
+
+    <!-- PERSONAL INFO -->
+    <section class="form-section active" id="sec-personal">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Personal Information</h2>
+          <p>Your professional identity and contact details</p>
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div class="field-group">
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" id="fullName" placeholder="e.g. Alex Johnson" />
+        </div>
+        <div class="field-group">
+          <label>Job Title</label>
+          <input type="text" id="jobTitle" placeholder="e.g. Senior Software Engineer" />
+        </div>
+        <div class="field-group">
+          <label>Email <span class="req">*</span></label>
+          <input type="email" id="email" placeholder="alex@example.com" />
+        </div>
+        <div class="field-group">
+          <label>Phone</label>
+          <input type="tel" id="phone" placeholder="+1 (555) 000-0000" />
+        </div>
+        <div class="field-group">
+          <label>Location</label>
+          <input type="text" id="location" placeholder="City, State, Country" />
+        </div>
+        <div class="field-group">
+          <label>LinkedIn</label>
+          <input type="url" id="linkedin" placeholder="linkedin.com/in/alexjohnson" />
+        </div>
+        <div class="field-group">
+          <label>GitHub</label>
+          <input type="url" id="github" placeholder="github.com/alexjohnson" />
+        </div>
+        <div class="field-group">
+          <label>Portfolio</label>
+          <input type="url" id="portfolio" placeholder="alexjohnson.dev" />
+        </div>
+      </div>
+      <div class="field-group full-width">
+        <div class="label-row">
+          <label>Professional Summary <span class="char-count" id="summaryCount">0/600</span></label>
+          <button class="btn-ai" data-section="summary" data-target="summary"><i class="fa fa-wand-magic-sparkles"></i> Improve with AI</button>
+        </div>
+        <textarea id="summary" rows="5" maxlength="600" placeholder="Write a compelling 3-5 sentence summary highlighting your key skills, years of experience, and career objectives..."></textarea>
+        <div class="action-verbs-bar">
+          <span class="av-label">Action verbs:</span>
+          <span class="av-chip" data-verb="Developed">Developed</span>
+          <span class="av-chip" data-verb="Led">Led</span>
+          <span class="av-chip" data-verb="Designed">Designed</span>
+          <span class="av-chip" data-verb="Implemented">Implemented</span>
+          <span class="av-chip" data-verb="Optimized">Optimized</span>
+          <span class="av-chip" data-verb="Architected">Architected</span>
+          <span class="av-chip" data-verb="Delivered">Delivered</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="form-section" id="sec-education">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Education</h2>
+          <p>Your academic qualifications and achievements</p>
+        </div>
+        <button class="btn btn-primary btn-sm" id="addEducation"><i class="fa fa-plus"></i> Add Education</button>
+      </div>
+      <div id="educationList" class="entries-list"></div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="form-section" id="sec-experience">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Work Experience</h2>
+          <p>Your professional history and accomplishments</p>
+        </div>
+        <button class="btn btn-primary btn-sm" id="addExperience"><i class="fa fa-plus"></i> Add Experience</button>
+      </div>
+      <div id="experienceList" class="entries-list"></div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="form-section" id="sec-projects">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Projects</h2>
+          <p>Showcase your best work and personal projects</p>
+        </div>
+        <button class="btn btn-primary btn-sm" id="addProject"><i class="fa fa-plus"></i> Add Project</button>
+      </div>
+      <div id="projectList" class="entries-list"></div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="form-section" id="sec-skills">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Skills</h2>
+          <p>Highlight your technical and professional capabilities</p>
+        </div>
+      </div>
+      <div class="field-group full-width">
+        <div class="label-row">
+          <label>Technical Skills</label>
+          <button class="btn-ai" data-section="skills" data-target="technicalSkills"><i class="fa fa-wand-magic-sparkles"></i> Improve with AI</button>
+        </div>
+        <textarea id="technicalSkills" rows="3" placeholder="JavaScript, React, Node.js, Python, SQL, Docker, AWS, Git..."></textarea>
+      </div>
+      <div class="field-group full-width">
+        <div class="label-row">
+          <label>Soft Skills</label>
+        </div>
+        <textarea id="softSkills" rows="3" placeholder="Leadership, Communication, Problem Solving, Team Collaboration, Agile..."></textarea>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="form-section" id="sec-certifications">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Certifications</h2>
+          <p>Professional certifications and credentials</p>
+        </div>
+        <button class="btn btn-primary btn-sm" id="addCertification"><i class="fa fa-plus"></i> Add Certification</button>
+      </div>
+      <div id="certificationList" class="entries-list"></div>
+    </section>
+
+    <!-- LANGUAGES -->
+    <section class="form-section" id="sec-languages">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Languages</h2>
+          <p>Languages you speak and proficiency levels</p>
+        </div>
+        <button class="btn btn-primary btn-sm" id="addLanguage"><i class="fa fa-plus"></i> Add Language</button>
+      </div>
+      <div id="languageList" class="entries-list"></div>
+    </section>
+
+    <!-- ATS ANALYSIS -->
+    <section class="form-section" id="sec-ats">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>ATS Score Analyzer</h2>
+          <p>Check how well your resume performs with applicant tracking systems</p>
+        </div>
+        <button class="btn btn-primary" id="btnAnalyzeATS"><i class="fa fa-chart-bar"></i> Analyze ATS Score</button>
+      </div>
+      <div id="atsResults" class="ats-placeholder">
+        <div class="placeholder-icon"><i class="fa fa-robot"></i></div>
+        <p>Click "Analyze ATS Score" to get an AI-powered analysis of your resume's ATS compatibility</p>
+      </div>
+    </section>
+
+    <!-- KEYWORD MATCHING -->
+    <section class="form-section" id="sec-keywords">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Job Description Match</h2>
+          <p>Paste a job description to see how well your resume matches</p>
+        </div>
+      </div>
+      <div class="field-group full-width">
+        <label>Job Description</label>
+        <textarea id="jobDescription" rows="8" placeholder="Paste the full job description here...&#10;&#10;Example:&#10;We are looking for a Senior Software Engineer with experience in React, Node.js, TypeScript..."></textarea>
+      </div>
+      <button class="btn btn-primary" id="btnAnalyzeKeywords"><i class="fa fa-search"></i> Analyze Match</button>
+      <div id="keywordsResults" class="ats-placeholder" style="margin-top:1.5rem;">
+        <div class="placeholder-icon"><i class="fa fa-magnifying-glass-chart"></i></div>
+        <p>Add a job description above and click "Analyze Match" to see keyword gaps</p>
+      </div>
+    </section>
+
+    <!-- TEMPLATES -->
+    <section class="form-section" id="sec-templates">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Resume Templates</h2>
+          <p>Choose a template to instantly apply to your preview</p>
+        </div>
+      </div>
+      <div class="templates-grid">
+        <div class="template-card active" data-template="modern">
+          <div class="template-preview tp-modern">
+            <div class="tp-header"></div>
+            <div class="tp-lines"><div></div><div></div><div></div></div>
+          </div>
+          <div class="template-info">
+            <span class="template-name">Modern Professional</span>
+            <span class="template-badge">Popular</span>
+          </div>
+        </div>
+        <div class="template-card" data-template="ats">
+          <div class="template-preview tp-ats">
+            <div class="tp-lines tp-ats-lines"><div></div><div></div><div></div><div></div></div>
+          </div>
+          <div class="template-info">
+            <span class="template-name">ATS Friendly</span>
+            <span class="template-badge badge-green">ATS</span>
+          </div>
+        </div>
+        <div class="template-card" data-template="minimal">
+          <div class="template-preview tp-minimal">
+            <div class="tp-dot"></div>
+            <div class="tp-lines"><div></div><div></div><div></div></div>
+          </div>
+          <div class="template-info">
+            <span class="template-name">Minimal</span>
+            <span class="template-badge badge-gray">Clean</span>
+          </div>
+        </div>
+        <div class="template-card" data-template="creative">
+          <div class="template-preview tp-creative">
+            <div class="tp-sidebar-strip"></div>
+            <div class="tp-lines tp-creative-lines"><div></div><div></div><div></div></div>
+          </div>
+          <div class="template-info">
+            <span class="template-name">Creative</span>
+            <span class="template-badge badge-purple">Bold</span>
+          </div>
+        </div>
+        <div class="template-card" data-template="executive">
+          <div class="template-preview tp-executive">
+            <div class="tp-exec-top"></div>
+            <div class="tp-lines"><div></div><div></div></div>
+          </div>
+          <div class="template-info">
+            <span class="template-name">Executive</span>
+            <span class="template-badge badge-gold">Premium</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── RIGHT PREVIEW ────────────────────────────────────── -->
+  <aside class="preview-panel">
+    <div class="preview-toolbar">
+      <span class="preview-label">Live Preview</span>
+      <div class="preview-actions">
+        <button class="btn btn-ghost btn-sm" id="btnPrint"><i class="fa fa-print"></i></button>
+        <button class="btn btn-ghost btn-sm" id="btnCopyText"><i class="fa fa-copy"></i></button>
+      </div>
+    </div>
+    <div class="preview-scroll">
+      <div id="resumePreview" class="resume-preview template-modern">
+        <!-- Resume preview renders here -->
+      </div>
+    </div>
+  </aside>
+
+</div><!-- end app-layout -->
+
+<!-- ═══════════════════════════════════════════════════════════
+     TOAST CONTAINER
+═══════════════════════════════════════════════════════════ -->
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     AI LOADING OVERLAY
+═══════════════════════════════════════════════════════════ -->
+<div id="aiOverlay" class="ai-overlay hidden">
+  <div class="ai-spinner">
+    <div class="spinner-ring"></div>
+    <div class="spinner-ring ring2"></div>
+    <div class="spinner-ring ring3"></div>
+    <p id="aiOverlayMsg">Analyzing with AI...</p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

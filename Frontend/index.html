@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Resume Builder | Professional Resume Layout </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Fonts: Inter for unmatched sleekness -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-glow: rgba(79, 70, 229, 0.1);
+      --primary-hover: #4338ca;
+      --dark: #0f172a;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-400: #94a3b8;
+      --slate-100: #f1f5f9;
+      --light: #fafafa;
+      --white: #ffffff;
+      --border-color: rgba(15, 23, 42, 0.06);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 20px 40px -10px rgba(0, 0, 0, 0.05);
+      --transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Enables ultra-smooth scroll-to-section movement */
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px; /* Offset for sticky nav bar */
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--light);
+      color: var(--dark);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* PREMIUM STICKY NAVBAR WITH INTERACTIVE LINKS */
+    header {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: var(--transition);
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: -0.5px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+.brand-icon {
+  font-size: 1.5rem;
+  color: var(--accent);
+  animation: spin 8s linear infinite;
+}
+
+
+    .logo-mark {
+      width: 26px;
+      height: 26px;
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .logo span {
+      background: linear-gradient(135deg, #4f46e5, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--slate-600);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; } /* Kept clean for mobile presentation */
+    }
+
+    /* COMPACTED HERO SECTION */
+    .hero {
+      position: relative;
+      background: radial-gradient(100% 50% at 50% 0%, rgba(99, 102, 241, 0.05) 0%, rgba(255, 255, 255, 0) 100%), var(--white);
+      padding: 90px 24px 70px 24px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero-content {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(79, 70, 229, 0.05);
+      border: 1px solid rgba(79, 70, 229, 0.1);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 38px; /* Brought down dramatically from 56px */
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--dark);
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #4f46e5 40%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 30px; }
+    }
+
+    .hero p {
+      font-size: 16px; /* Reduced from 20px */
+      color: var(--slate-600);
+      max-width: 580px;
+      margin: 0 auto 28px auto;
+    }
+
+    /* INTERACTIVE BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 22px;
+      background: linear-gradient(135deg, #5345f6, #4f46e5);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.2);
+      transition: var(--transition);
+    }
+
+    .btn:hover {
+      box-shadow: 0 12px 20px -4px rgba(79, 70, 229, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--slate-800);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .btn-secondary:hover {
+      background: var(--slate-100);
+      border-color: rgba(15, 23, 42, 0.12);
+      transform: none;
+    }
+
+    /* SECTION LAYOUT SYSTEM */
+    section {
+      padding: 80px 24px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .sectionheader {
+      text-align: center;
+      max-width: 550px;
+      margin: 0 auto 48px auto;
+    }
+
+    section h2 {
+      font-size: 26px; /* Brought down from 36px */
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--slate-600);
+      font-size: 14px;
+    }
+
+    /* FEATURES GRID ARCHITECTURE */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--white);
+      padding: 24px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(79, 70, 229, 0.1);
+    }
+
+    .icon-wrapper {
+      width: 38px;
+      height: 38px;
+      background: rgba(79, 70, 229, 0.05);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      margin-bottom: 16px;
+      color: var(--primary);
+      transition: var(--transition);
+    }
+
+    .feature-card:hover .icon-wrapper {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .feature-card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--dark);
+    }
+
+    .feature-card p {
+      color: var(--slate-600);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* ABOUT COMPONENT */
+    .about-bg {
+      background: radial-gradient(circle at 100% 100%, rgba(99, 102, 241, 0.02) 0%, transparent 40%), var(--white);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      width: 100%;
+    }
+
+    .about-wrapper {
+      padding: 60px 40px;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .about-wrapper h2 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .about-wrapper p {
+      font-size: 15px;
+      color: var(--slate-600);
+      line-height: 1.6;
+    }
+
+    /* REVIEWS WORKSPACE */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .review-card {
+      background: var(--white);
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stars {
+      color: #ffb000;
+      font-size: 11px;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+
+    .review-text {
+      color: var(--dark);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .reviewer {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar-placeholder {
+      width: 28px;
+      height: 28px;
+      background: var(--slate-100);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate-600);
+    }
+
+    .reviewer-details h4 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    /* FOOTER ENVIRONMENT */
+    footer {
+      background: var(--dark);
+      color: var(--white);
+      padding: 60px 24px 30px 24px;
+    }
+
+    .footer-content {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-tagline {
+      color: var(--slate-400);
+      font-size: 13px;
+      margin-bottom: 32px;
+      max-width: 400px;
+    }
+
+    .copyright {
+      color: rgba(148, 163, 184, 0.3);
+      font-size: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      width: 100%;
+      padding-top: 20px;
+    }
+
+    /* ═══════════════════════════════════════
+   DARK MODE
+═══════════════════════════════════════ */
+
+body.dark-mode {
+  --dark: #f8fafc;
+  --light: #0f172a;
+  --white: #111827;
+
+  --slate-100: #1e293b;
+  --slate-400: #94a3b8;
+  --slate-600: #cbd5e1;
+  --slate-800: #f8fafc;
+
+  --border-color: rgba(255,255,255,0.08);
+
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+/* Navbar */
+body.dark-mode header {
+  background: rgba(15, 23, 42, 0.85);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+body.dark-mode .nav-container{
+
+  background: rgba(15, 23, 42, 0.85);
+  color: white;
+}
+body.dark-mode .main-header{
+  background: rgba(15, 23, 42, 0.85);
+  color: white;
+}
+body.dark-mode .brand-name {
+  color:white;
+}
+body.dark-mode .hero {
+  background:
+    radial-gradient(circle at top, rgba(79,70,229,0.15), transparent 60%),
+    #0f172a;
+}
+
+/* Cards */
+body.dark-mode .feature-card,
+body.dark-mode .review-card {
+  background: #1e293b;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+body.dark-mode .feature-card:hover,
+body.dark-mode .review-card:hover {
+  border-color: rgba(99,102,241,0.4);
+}
+
+/* About Section */
+body.dark-mode .about-bg {
+  background: #111827;
+  border-color: rgba(255,255,255,0.08);
+}
+
+/* Buttons */
+body.dark-mode .btn-secondary {
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+body.dark-mode .btn-secondary:hover {
+  background: #334155;
+}
+
+/* Badge */
+body.dark-mode .badge {
+  background: rgba(99,102,241,0.15);
+  border: 1px solid rgba(99,102,241,0.3);
+}
+
+/* Avatar */
+body.dark-mode .avatar-placeholder {
+  background: #334155;
+  color: #f8fafc;
+}
+
+/* Footer */
+body.dark-mode footer {
+  background: #020617;
+}
+
+/* Text */
+body.dark-mode p,
+body.dark-mode .feature-card p,
+body.dark-mode .footer-tagline,
+body.dark-mode .review-text,
+body.dark-mode .nav-links a {
+  color: #cbd5e1;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode .logo,
+body.dark-mode .reviewer-details h4 {
+  color: #f8fafc;
+}
+  </style>
+</head>
+
+<body>
+
+  <!-- STICKY NAVIGATION BAR WITH SECTIONS -->
+  <header id="main-header">
+    <div class="nav-container">
+      <div class="topnav-brand">
+    <span class="brand-icon">◈</span>
+    <span class="brand-name">Resume<strong>AI</strong></span>
+  </div>
+      
+      <!-- Anchor Links Structure -->
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="builder.html" class="btn btn-secondary" style="padding: 6px 14px; font-size: 13px; border-radius: 6px;">App Dashboard</a></li>
+         <!-- <button class="btn btn-ghost icon-only" id="btnDarkMode" title="Toggle Dark Mode"><i class="fa fa-moon"></i></button> -->
+         <button id="themeToggle" class="btn btn-secondary">
+  <i class="fa fa-moon"></i>
+</button>
+      </ul>
+    </div>
+  </header>
+
+  <!-- REFINED HERO AREA -->
+  <div class="hero">
+    <div class="hero-content">
+      <span class="badge">Build Job-Ready Resumes with AI</span>
+      <h1>Resumes Redefined. <br><span>Interviews Secured.</span></h1>
+      <p>Automate your application excellence. Build highly structured, completely optimized resumes targeted directly at machine screeners.</p>
+      <a href="builder.html" class="btn">Build Your Resume Instantly</a>
+    </div>
+  </div>
+
+  <!-- CORE FEATURES SYSTEM -->
+  <section id="features">
+    <div class="sectionheader">
+      <h2>Engineered to break algorithms</h2>
+      <p>Deploy cutting-edge AI features tailored explicitly to pass complex corporate Applicant Tracking Systems.</p>
+    </div>
+    
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="icon-wrapper">✨</div>
+        <h3>AI Phrase Restructuring</h3>
+        <p>Instantly map work experiences using metric-driven sentence construction favored by high-profile firms.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon-wrapper">📊</div>
+        <h3>Live ATS Analytics</h3>
+        <p>Get data-backed structural critiques while you type, optimizing parsing depth on the fly.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon-wrapper">🎯</div>
+        <h3>Keyword Match Process</h3>
+        <p>Analyze target descriptions to calculate optimal keyword density metrics for critical industries.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon-wrapper">🛡</div>
+        <h3>Validated Templates</h3>
+        <p>Pristine layouts structurally hardened to never split layout tables or break parsing engines.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon-wrapper">⚡</div>
+        <h3> PDF Generation</h3>
+        <p>Compile modern, lightweight vector-based files optimized explicitly for system processing speeds.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon-wrapper">🔒</div>
+        <h3> Cache Privacy</h3>
+        <p>No storage cloud databases required. Your career milestones remain securely encrypted in your web storage.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATEMENT SYSTEM (ABOUT) -->
+  <div class="about-bg" id="about">
+    <section>
+      <div class="about-wrapper">
+        <h2>Unlocking career visibility</h2>
+        <p>
+          Securing a premium role shouldn't require advanced engineering skills just to pass an HR filter. We built this platform to level the landscape, providing automated, highly professional layout assets to job seekers worldwide.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <!-- SOCIAL PROOF SYSTEM (REVIEWS) -->
+  <section id="reviews">
+    <div class="sectionheader">
+      <h2>Endorsed by job seekers</h2>
+      <p>Discover how leading professionals optimize and advance their applications across technical industries.</p>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="review-text">"The workspace minimalism allowed me to generate a flawless CV. It eliminated layout guess-work entirely."</div>
+        </div>
+        <div class="reviewer">
+          <div class="avatar-placeholder">SK</div>
+          <div class="reviewer-details">
+            <h4>Sarah K.</h4>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="review-text">"The contextual checks are extraordinary. My submission pipeline generated interviews instantly within weeks."</div>
+        </div>
+        <div class="reviewer">
+          <div class="avatar-placeholder">MD</div>
+          <div class="reviewer-details">
+            <h4>Marcus D.</h4>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="review-text">"Clean architecture, instant local preservation configurations, and exceptional layout processing rules."</div>
+        </div>
+        <div class="reviewer">
+          <div class="avatar-placeholder">HL</div>
+          <div class="reviewer-details">
+            <h4>Helena L.</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTION FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">⚡ AI Resume</div>
+      <p class="footer-tagline">Providing deep computational optimization tools designed to streamline career advancement files perfectly.</p>
+      <div class="copyright">
+        &copy; 2026 ResumeAI..
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Header interaction modifications on scroll event
+    const header = document.getElementById('main-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 10) {
+        header.style.boxShadow = 'var(--shadow-sm)';
+        header.style.background = 'rgba(255, 255, 255, 0.92)';
+      } else {
+        header.style.boxShadow = 'none';
+        header.style.background = 'rgba(255, 255, 255, 0.8)';
+      }
+    });
+
+    function goToBuilder() {
+      window.location.href = "builder.html"; 
+    }
+  
+const toggleBtn = document.getElementById("themeToggle");
+
+toggleBtn.addEventListener("click", () => {
+  document.body.classList.toggle("dark-mode");
+
+  if (document.body.classList.contains("dark-mode")) {
+    toggleBtn.innerHTML = "☀️";
+    localStorage.setItem("theme", "dark");
+  } else {
+    toggleBtn.innerHTML = "🌙";
+    localStorage.setItem("theme", "light");
+  }
+});
+
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark-mode");
+  toggleBtn.innerHTML = "☀️";
+}
+</script>
+ 
+
+</body>
+</html>

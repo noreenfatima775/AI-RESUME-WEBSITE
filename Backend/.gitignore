@@ -1,0 +1,5 @@
+# Ignore dependency folders
+node_modules/
+
+# Ignore local configuration and secrets
+.env
