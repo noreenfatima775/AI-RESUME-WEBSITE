@@ -5,11 +5,10 @@
   <title>AI Resume Builder | Professional Resume Layout </title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Google Fonts: Inter for unmatched sleekness -->
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
@@ -83,12 +82,18 @@
       align-items: center;
       gap: 8px;
     }
-.brand-icon {
-  font-size: 1.5rem;
-  color: var(--accent);
-  animation: spin 8s linear infinite;
-}
+    
+    .topnav-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
+    .brand-icon {
+      font-size: 1.5rem;
+      color: var(--accent);
+      animation: spin 8s linear infinite;
+    }
 
     .logo-mark {
       width: 26px;
@@ -128,8 +133,67 @@
       color: var(--primary);
     }
 
-    @media (max-width: 640px) {
-      .nav-links { display: none; } /* Kept clean for mobile presentation */
+    /* RESPONSIVE MOBILE MENU BUTTON */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.25rem;
+      color: var(--dark);
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border-color);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 16px 24px;
+        display: none; /* Dynamic visibility toggled via JS class */
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links li {
+        width: 100%;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .nav-links li:last-child a {
+        border-bottom: none;
+      }
+
+      .nav-links .btn {
+        margin-top: 12px;
+        text-align: center;
+        width: 100%;
+      }
+      
+      #themeToggle {
+        margin-top: 12px;
+        width: 100%;
+        justify-content: center;
+      }
     }
 
     /* COMPACTED HERO SECTION */
@@ -235,7 +299,7 @@
     }
 
     section h2 {
-      font-size: 26px; /* Brought down from 36px */
+      font-size: 26px; 
       font-weight: 700;
       letter-spacing: -0.5px;
       color: var(--dark);
@@ -425,140 +489,151 @@
     }
 
     /* ═══════════════════════════════════════
-   DARK MODE
-═══════════════════════════════════════ */
+       DARK MODE
+    ═══════════════════════════════════════ */
 
-body.dark-mode {
-  --dark: #f8fafc;
-  --light: #0f172a;
-  --white: #111827;
+    body.dark-mode {
+      --dark: #f8fafc;
+      --light: #0f172a;
+      --white: #111827;
 
-  --slate-100: #1e293b;
-  --slate-400: #94a3b8;
-  --slate-600: #cbd5e1;
-  --slate-800: #f8fafc;
+      --slate-100: #1e293b;
+      --slate-400: #94a3b8;
+      --slate-600: #cbd5e1;
+      --slate-800: #f8fafc;
 
-  --border-color: rgba(255,255,255,0.08);
+      --border-color: rgba(255,255,255,0.08);
 
-  background: #0f172a;
-  color: #f8fafc;
-}
+      background: #0f172a;
+      color: #f8fafc;
+    }
 
-/* Navbar */
-body.dark-mode header {
-  background: rgba(15, 23, 42, 0.85);
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-}
+    /* Navbar */
+    body.dark-mode header {
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
 
-body.dark-mode .nav-container{
+    body.dark-mode .nav-container{
+      background: rgba(15, 23, 42, 0.85);
+      color: white;
+    }
+    body.dark-mode .main-header{
+      background: rgba(15, 23, 42, 0.85);
+      color: white;
+    }
+    body.dark-mode .brand-name {
+      color:white;
+    }
+    body.dark-mode .hero {
+      background:
+        radial-gradient(circle at top, rgba(79,70,229,0.15), transparent 60%),
+        #0f172a;
+    }
 
-  background: rgba(15, 23, 42, 0.85);
-  color: white;
-}
-body.dark-mode .main-header{
-  background: rgba(15, 23, 42, 0.85);
-  color: white;
-}
-body.dark-mode .brand-name {
-  color:white;
-}
-body.dark-mode .hero {
-  background:
-    radial-gradient(circle at top, rgba(79,70,229,0.15), transparent 60%),
-    #0f172a;
-}
+    /* Mobile menu dark mode adaptation */
+    @media (max-width: 768px) {
+      body.dark-mode .nav-links {
+        background: rgba(15, 23, 42, 0.98);
+      }
+      body.dark-mode .menu-toggle {
+        color: var(--dark);
+      }
+    }
 
-/* Cards */
-body.dark-mode .feature-card,
-body.dark-mode .review-card {
-  background: #1e293b;
-  border: 1px solid rgba(255,255,255,0.08);
-}
+    /* Cards */
+    body.dark-mode .feature-card,
+    body.dark-mode .review-card {
+      background: #1e293b;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
 
-body.dark-mode .feature-card:hover,
-body.dark-mode .review-card:hover {
-  border-color: rgba(99,102,241,0.4);
-}
+    body.dark-mode .feature-card:hover,
+    body.dark-mode .review-card:hover {
+      border-color: rgba(99,102,241,0.4);
+    }
 
-/* About Section */
-body.dark-mode .about-bg {
-  background: #111827;
-  border-color: rgba(255,255,255,0.08);
-}
+    /* About Section */
+    body.dark-mode .about-bg {
+      background: #111827;
+      border-color: rgba(255,255,255,0.08);
+    }
 
-/* Buttons */
-body.dark-mode .btn-secondary {
-  background: #1e293b;
-  color: #f8fafc;
-  border: 1px solid rgba(255,255,255,0.1);
-}
+    /* Buttons */
+    body.dark-mode .btn-secondary {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
 
-body.dark-mode .btn-secondary:hover {
-  background: #334155;
-}
+    body.dark-mode .btn-secondary:hover {
+      background: #334155;
+    }
 
-/* Badge */
-body.dark-mode .badge {
-  background: rgba(99,102,241,0.15);
-  border: 1px solid rgba(99,102,241,0.3);
-}
+    /* Badge */
+    body.dark-mode .badge {
+      background: rgba(99,102,241,0.15);
+      border: 1px solid rgba(99,102,241,0.3);
+    }
 
-/* Avatar */
-body.dark-mode .avatar-placeholder {
-  background: #334155;
-  color: #f8fafc;
-}
+    /* Avatar */
+    body.dark-mode .avatar-placeholder {
+      background: #334155;
+      color: #f8fafc;
+    }
 
-/* Footer */
-body.dark-mode footer {
-  background: #020617;
-}
+    /* Footer */
+    body.dark-mode footer {
+      background: #020617;
+    }
 
-/* Text */
-body.dark-mode p,
-body.dark-mode .feature-card p,
-body.dark-mode .footer-tagline,
-body.dark-mode .review-text,
-body.dark-mode .nav-links a {
-  color: #cbd5e1;
-}
+    /* Text */
+    body.dark-mode p,
+    body.dark-mode .feature-card p,
+    body.dark-mode .footer-tagline,
+    body.dark-mode .review-text,
+    body.dark-mode .nav-links a {
+      color: #cbd5e1;
+    }
 
-body.dark-mode h1,
-body.dark-mode h2,
-body.dark-mode h3,
-body.dark-mode h4,
-body.dark-mode .logo,
-body.dark-mode .reviewer-details h4 {
-  color: #f8fafc;
-}
+    body.dark-mode h1,
+    body.dark-mode h2,
+    body.dark-mode h3,
+    body.dark-mode h4,
+    body.dark-mode .logo,
+    body.dark-mode .reviewer-details h4 {
+      color: #f8fafc;
+    }
   </style>
 </head>
 
 <body>
 
-  <!-- STICKY NAVIGATION BAR WITH SECTIONS -->
   <header id="main-header">
     <div class="nav-container">
       <div class="topnav-brand">
-    <span class="brand-icon">◈</span>
-    <span class="brand-name">Resume<strong>AI</strong></span>
-  </div>
+        <span class="brand-icon">◈</span>
+        <span class="brand-name">Resume<strong>AI</strong></span>
+      </div>
       
-      <!-- Anchor Links Structure -->
-      <ul class="nav-links">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
+        <i class="fa fa-bars"></i>
+      </button>
+      
+      <ul class="nav-links" id="navLinks">
         <li><a href="#features">Features</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#reviews">Reviews</a></li>
         <li><a href="builder.html" class="btn btn-secondary" style="padding: 6px 14px; font-size: 13px; border-radius: 6px;">App Dashboard</a></li>
-         <!-- <button class="btn btn-ghost icon-only" id="btnDarkMode" title="Toggle Dark Mode"><i class="fa fa-moon"></i></button> -->
-         <button id="themeToggle" class="btn btn-secondary">
-  <i class="fa fa-moon"></i>
-</button>
+        <li>
+          <button id="themeToggle" class="btn btn-secondary">
+            <i class="fa fa-moon"></i>
+          </button>
+        </li>
       </ul>
     </div>
   </header>
 
-  <!-- REFINED HERO AREA -->
   <div class="hero">
     <div class="hero-content">
       <span class="badge">Build Job-Ready Resumes with AI</span>
@@ -568,7 +643,6 @@ body.dark-mode .reviewer-details h4 {
     </div>
   </div>
 
-  <!-- CORE FEATURES SYSTEM -->
   <section id="features">
     <div class="sectionheader">
       <h2>Engineered to break algorithms</h2>
@@ -609,7 +683,6 @@ body.dark-mode .reviewer-details h4 {
     </div>
   </section>
 
-  <!-- STATEMENT SYSTEM (ABOUT) -->
   <div class="about-bg" id="about">
     <section>
       <div class="about-wrapper">
@@ -621,7 +694,6 @@ body.dark-mode .reviewer-details h4 {
     </section>
   </div>
 
-  <!-- SOCIAL PROOF SYSTEM (REVIEWS) -->
   <section id="reviews">
     <div class="sectionheader">
       <h2>Endorsed by job seekers</h2>
@@ -668,7 +740,6 @@ body.dark-mode .reviewer-details h4 {
     </div>
   </section>
 
-  <!-- PRODUCTION FOOTER -->
   <footer>
     <div class="footer-content">
       <div class="footer-logo">⚡ AI Resume</div>
@@ -696,26 +767,51 @@ body.dark-mode .reviewer-details h4 {
       window.location.href = "builder.html"; 
     }
   
-const toggleBtn = document.getElementById("themeToggle");
+    // Mobile Menu Toggle Logic
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
 
-toggleBtn.addEventListener("click", () => {
-  document.body.classList.toggle("dark-mode");
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+      const icon = menuToggle.querySelector("i");
+      if (navLinks.classList.contains("active")) {
+        icon.classList.remove("fa-bars");
+        icon.classList.add("fa-xmark");
+      } else {
+        icon.classList.remove("fa-xmark");
+        icon.classList.add("fa-bars");
+      }
+    });
 
-  if (document.body.classList.contains("dark-mode")) {
-    toggleBtn.innerHTML = "☀️";
-    localStorage.setItem("theme", "dark");
-  } else {
-    toggleBtn.innerHTML = "🌙";
-    localStorage.setItem("theme", "light");
-  }
-});
+    // Close menu when a link is clicked (useful for anchor links on same page)
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuToggle.querySelector("i").classList.remove("fa-xmark");
+        menuToggle.querySelector("i").classList.add("fa-bars");
+      });
+    });
 
-if (localStorage.getItem("theme") === "dark") {
-  document.body.classList.add("dark-mode");
-  toggleBtn.innerHTML = "☀️";
-}
-</script>
- 
+    // Dark Mode Logic
+    const toggleBtn = document.getElementById("themeToggle");
+
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+
+      if (document.body.classList.contains("dark-mode")) {
+        toggleBtn.innerHTML = "☀️";
+        localStorage.setItem("theme", "dark");
+      } else {
+        toggleBtn.innerHTML = "🌙";
+        localStorage.setItem("theme", "light");
+      }
+    });
+
+    if (localStorage.getItem("theme") === "dark") {
+      document.body.classList.add("dark-mode");
+      toggleBtn.innerHTML = "☀️";
+    }
+  </script>
 
 </body>
 </html>

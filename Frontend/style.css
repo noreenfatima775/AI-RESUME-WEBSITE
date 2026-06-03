@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════
    ResumeAI — style.css
-   Design: Refined SaaS with editorial typographic character
+   Design:typographic character
    Palette: Ink / Slate / Electric Blue
 ═══════════════════════════════════════════════════════════ */
 
@@ -65,7 +65,7 @@
   --shadow-lg: 0 12px 40px rgba(0,0,0,0.4);
 }
 
-/* ── Reset ────────────────────────────────────────────── */
+/* ── Reset default────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
@@ -794,21 +794,263 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; line-height
   .resume-preview { max-width: 100%; box-shadow: none; }
 }
 
+
 /* ══════════════════════════════════════════════════════
    RESPONSIVE
 ══════════════════════════════════════════════════════ */
-@media (max-width: 1100px) {
-  :root { --preview-w: 320px; }
+
+/* Large screens */
+@media (max-width: 1200px) {
+  :root {
+    --preview-w: 320px;
+  }
 }
-@media (max-width: 900px) {
-  .app-layout { grid-template-columns: var(--sidebar-w) 1fr; }
-  .preview-panel { display: none; }
-  .topnav-actions .completion-wrap { display: none; }
+
+/* Tablet Layout */
+@media (max-width: 1000px) {
+
+  .app-layout {
+    display: grid;
+    grid-template-columns: var(--sidebar-w) 1fr;
+    grid-template-rows: auto auto;
+    height: auto;
+    overflow: visible;
+  }
+
+  .sidebar {
+    height: auto;
+  }
+
+  .form-panel {
+    grid-column: 2;
+    grid-row: 1;
+    overflow: visible;
+    min-height: auto;
+  }
+
+  .preview-panel {
+    display: flex;
+    flex-direction: column;
+    grid-column: 1 / -1;
+    grid-row: 2;
+
+    width: 100%;
+    min-height: 600px;
+
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .preview-scroll {
+    overflow: auto;
+    padding: 1rem;
+  }
+
+  #resumePreview {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .completion-wrap {
+    display: none;
+  }
+
+  .ats-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .ats-score-header {
+    flex-direction: column;
+    text-align: center;
+  }
 }
-@media (max-width: 600px) {
-  :root { --sidebar-w: 52px; }
-  .app-layout { grid-template-columns: var(--sidebar-w) 1fr; }
-  .snav-item span { display: none; }
-  .form-grid-2 { grid-template-columns: 1fr; }
-  .topnav-actions .btn span { display: none; }
+
+/* Mobile */
+@media (max-width: 768px) {
+
+  :root {
+    --sidebar-w: 100%;
+  }
+
+  .app-layout {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 0.5rem;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 0.5rem;
+    padding: 0;
+  }
+
+  .snav-item {
+    min-width: 70px;
+    flex-shrink: 0;
+  }
+
+  .form-panel {
+    width: 100%;
+    padding: 1rem;
+  }
+
+  .preview-panel {
+    width: 100%;
+    min-height: auto;
+    border-top: 1px solid var(--border);
+    border-left: none;
+  }
+
+  .preview-scroll {
+    padding: 1rem;
+  }
+
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .entry-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .templates-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .topnav-actions .btn span {
+    display: none;
+  }
+
+  #resumePreview {
+    width: 100%;
+    max-width: 100%;
+    padding: 15px;
+  }
+
+  #resumePreview h1 {
+    font-size: 24px;
+  }
+
+  #resumePreview h2 {
+    font-size: 18px;
+  }
+
+  #resumePreview h3 {
+    font-size: 15px;
+  }
+
+  #resumePreview p,
+  #resumePreview li {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
+/* Small Phones */
+@media (max-width: 576px) {
+
+  .topnav {
+    padding: 0 0.75rem;
+  }
+
+  .brand-name {
+    display: none;
+  }
+
+  .templates-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toast {
+    width: calc(100vw - 2rem);
+    min-width: auto;
+  }
+
+  .toast-container {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+  }
+
+  .preview-toolbar {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .preview-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  #resumePreview {
+    padding: 12px;
+  }
+
+  #resumePreview h1 {
+    font-size: 22px;
+  }
+
+  #resumePreview h2 {
+    font-size: 16px;
+  }
+
+  #resumePreview p,
+  #resumePreview li {
+    font-size: 12px;
+  }
+}
+
+/* Extra Small Devices */
+@media (max-width: 400px) {
+
+  .btn {
+    padding: 0.4rem 0.6rem;
+  }
+
+  .btn i {
+    margin: 0;
+  }
+
+  .entry-card {
+    padding: 0.75rem;
+  }
+
+  .ats-score-card {
+    padding: 0.75rem;
+  }
+
+  .score-circle {
+    width: 70px;
+    height: 70px;
+  }
+
+  .score-circle::before {
+    width: 52px;
+    height: 52px;
+  }
+
+  .score-number {
+    font-size: 1.1rem;
+  }
+
+  .snav-item {
+    min-width: 60px;
+    font-size: 9px;
+  }
 }
